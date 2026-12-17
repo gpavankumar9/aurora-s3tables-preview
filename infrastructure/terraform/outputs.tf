@@ -1,0 +1,11 @@
+output "aws_account_id" { value = data.aws_caller_identity.current.account_id }
+output "aws_region" { value = var.aws_region }
+output "aurora_cluster_arn" { value = aws_rds_cluster.source.arn }
+output "aurora_cluster_endpoint" { value = aws_rds_cluster.source.endpoint }
+output "aurora_cluster_identifier" { value = aws_rds_cluster.source.cluster_identifier }
+output "aurora_secret_arn" { value = aws_rds_cluster.source.master_user_secret[0].secret_arn }
+output "aurora_database_name" { value = var.db_name }
+output "aurora_writer_instance_identifier" { value = aws_rds_cluster_instance.writer.identifier }
+output "target_table_bucket_arn" { value = aws_s3tables_table_bucket.target.arn }
+output "target_table_bucket_name" { value = aws_s3tables_table_bucket.target.name }
+output "vpc_id" { value = aws_vpc.poc.id }
